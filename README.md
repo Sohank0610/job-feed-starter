@@ -1,6 +1,7 @@
 # job-feed-starter (practice repo for a hiring task)
 
 **Live fresher feed:** https://web-two-mocha-695afu6onp.vercel.app
+**Code:** https://github.com/Sohank0610/job-feed-starter
 
 A small Python job feed. `jobfeed/feed.py` cleans `data/jobs.json` (325 fictional posts) into a fresher-only feed: posts that accept 0–1 years of experience, with cities cleaned and duplicates removed. See `ISSUE.md` for the brief and `NOTES.md` for what changed.
 
