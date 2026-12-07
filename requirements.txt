@@ -1,4 +1,6 @@
-﻿fastapi
-uvicorn[standard]
-httpx
-pytest
+﻿# API
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+# tests
+httpx2==2.18.0
+pytest==9.2.0

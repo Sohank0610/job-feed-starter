@@ -129,3 +129,29 @@ def dedupe(jobs):
 
 def fresher_feed(jobs):
     return [dict(j, city=normalize_city(j.get("city"))) for j in dedupe(jobs) if is_fresher(j)]
+
+
+def _newest_first(job):
+    d = _posted(job)
+    return (d is None, -d.toordinal() if d else 0)
+
+
+def search(jobs, city=None, role_contains=None, fresher_only=True):
+    """Cleaned, de-duplicated jobs filtered by city (case-insensitive, aliases applied)
+    and title substring, newest first. Missing dates sort last; ties keep input order."""
+    want_city = normalize_city(city).casefold()
+    query = _clean(role_contains).casefold()
+    results = []
+    for j in dedupe(jobs or []):
+        title = _clean(j.get("title"))
+        if not title:
+            continue
+        if fresher_only and not is_fresher(j):
+            continue
+        job_city = normalize_city(j.get("city"))
+        if want_city and job_city.casefold() != want_city:
+            continue
+        if query and query not in title.casefold():
+            continue
+        results.append(dict(j, city=job_city))
+    return sorted(results, key=_newest_first)
